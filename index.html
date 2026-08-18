@@ -3,30 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes App</title>
+    <title>Sticky Notes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app">
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <h2>📒 Notes</h2>
-                <button onclick="createNote()">+ New</button>
+        <header>
+            <h1>Sticky Notes</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search notes...">
+                <button id="addBtn">+ New Note</button>
             </div>
-            <div class="search"><input type="text" id="searchInput" placeholder="Search notes..." oninput="renderNotes()"></div>
-            <div class="note-list" id="noteList"></div>
+        </header>
+        <div class="color-bar" id="colorBar">
+            <div class="color-opt active" data-color="#ffd200" style="background:#ffd200"></div>
+            <div class="color-opt" data-color="#ff7675" style="background:#ff7675"></div>
+            <div class="color-opt" data-color="#74b9ff" style="background:#74b9ff"></div>
+            <div class="color-opt" data-color="#55efc4" style="background:#55efc4"></div>
+            <div class="color-opt" data-color="#a29bfe" style="background:#a29bfe"></div>
+            <div class="color-opt" data-color="#fab1a0" style="background:#fab1a0"></div>
+            <div class="color-opt" data-color="#dfe6e9" style="background:#dfe6e9"></div>
         </div>
-        <div class="editor">
-            <div class="editor-header">
-                <input type="text" id="noteTitle" placeholder="Note title...">
-                <div class="editor-actions">
-                    <input type="color" id="noteColor" value="#6c5ce7">
-                    <button class="save-btn" onclick="saveNote()">💾</button>
-                    <button class="delete-btn" onclick="deleteNote()">🗑️</button>
-                </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="empty-state" id="emptyState">No notes yet. Click "+ New Note" to get started.</div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <input type="text" id="noteTitle" placeholder="Note title..." maxlength="50">
+                <button id="closeModal">&times;</button>
             </div>
-            <textarea id="noteContent" placeholder="Start writing..."></textarea>
-            <div class="editor-footer" id="noteDate">No note selected</div>
+            <textarea id="noteContent" placeholder="Write your note here..."></textarea>
+            <div class="modal-colors" id="modalColors"></div>
+            <div class="modal-actions">
+                <button id="saveNote">Save</button>
+            </div>
         </div>
     </div>
     <script src="script.js"></script>

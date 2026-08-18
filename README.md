@@ -1,16 +1,17 @@
-# Notes App
+# Sticky Notes
 
-A note-taking application with color coding, search, and localStorage persistence.
+A modern sticky notes app with color coding, search, and localStorage persistence.
 
 ## Features
-- Create/edit/delete notes
-- Color coding for notes
-- Search functionality
-- Auto-save
-- Responsive sidebar layout
 
-## Run
-Open `index.html` in browser.
+- Create, edit, delete notes
+- 7 color options for notes
+- Search through notes
+- Grid layout
+- Double-click to edit
+- localStorage persistence
+- Responsive modern UI
 
-## Tech
-HTML5, CSS3, JavaScript
+## Usage
+
+Open `index.html` in your browser.
